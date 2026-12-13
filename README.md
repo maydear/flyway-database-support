@@ -6,7 +6,7 @@
 ![Database](https://img.shields.io/badge/%E8%BE%BE%E6%A2%A6-DM8-blue)
 ![Build](https://img.shields.io/badge/Build-Maven-c71a36)
 
-> 为 [Flyway](https://flywaydb.org/) 提供**达梦数据库（DM8）**的第三方插件支持。基于 Flyway 12 插件 SPI 实现，引入依赖后即可被
+> 为 [Flyway](https://flywaydb.org/) 提供**达梦数据库（DM8）**的第三方插件支持。基于 Flyway 13 插件 SPI 实现，引入依赖后即可被
 > Flyway 自动发现，开箱即用。
 
 ---
@@ -62,7 +62,7 @@ DM8）并不在 Flyway 官方支持列表中，本组件用于补齐这一空白
 | 组件           | 版本要求                                                     |
 |----------------|--------------------------------------------------------------|
 | JDK            | 17 及以上                                                    |
-| Flyway Core    | 12.11.0（与本项目对齐）                                      |
+| Flyway Core    | 13.3.0（与本项目对齐）                                      |
 | 达梦数据库     | DM8                                                          |
 | 达梦 JDBC 驱动 | `com.dameng:DmJdbcDriver11` 8.1.5.45（需自行引入，详见下文） |
 
@@ -94,14 +94,14 @@ DM8）并不在 Flyway 官方支持列表中，本组件用于补齐这一空白
     <dependency>
         <groupId>org.flywaydb</groupId>
         <artifactId>flyway-core</artifactId>
-        <version>12.11.0</version>
+        <version>13.3.0</version>
     </dependency>
 
     <!-- 达梦数据库 Flyway 支持（本组件） -->
     <dependency>
         <groupId>io.github.maydear.flyway</groupId>
         <artifactId>flyway-database-dm8</artifactId>
-        <version>12.11.0-SNAPSHOT</version>
+        <version>13.3.0-SNAPSHOT</version>
     </dependency>
 
     <!-- 达梦 JDBC 驱动（需自行安装至仓库） -->
@@ -215,7 +215,7 @@ Flyway 通过 Java SPI（`META-INF/services/org.flywaydb.core.extensibility.Plug
 
 ## 已知限制
 
-本组件当前处于早期开发阶段（`12.11.0-SNAPSHOT`），存在以下限制，使用前请知悉：
+本组件当前处于早期开发阶段（`13.3.0-SNAPSHOT`），存在以下限制，使用前请知悉：
 
 - **过程化对象解析**：暂不支持 PL/SQL 风格的匿名块（`BEGIN ... END;`）与 `/`
   语句终止符（用于存储过程、函数、包、触发器）。此类过程化迁移在当前版本需拆分为单语句或按需切分。后续版本规划支持。
@@ -291,7 +291,7 @@ flyway-database-support/                # 父 POM 聚合工程
 
 | flyway-database-dm8        | Flyway Core | 达梦 JDBC               | JDK |
 |----------------------------|-------------|-------------------------|-----|
-| 12.11.0-SNAPSHOT（开发中） | 12.11.0     | DmJdbcDriver11 8.1.5.45 | 17+ |
+| 13.3.0-SNAPSHOT（开发中） | 13.3.0     | DmJdbcDriver11 8.1.5.45 | 17+ |
 
 ---
 
