@@ -297,17 +297,6 @@ flyway-database-support/                # 父 POM 聚合工程
 
 ## 反馈与贡献
 
-- 问题反馈与功能建议：[Issues](https://git.onloch.com/maydear/flyway-database-support/issues)
-- 源码仓库：[git.onloch.com/maydear/flyway-database-support](https://git.onloch.com/maydear/flyway-database-support)
-
-欢迎提交 Pull Request。提交前请确保：
-
-1. 代码通过静态检查（不引入 Block 级别以上问题）；
-2. 单元测试通过；
-3. 如涉及数据库行为变更，补充/更新对应集成测试。
-
----
-
 ## 许可证
 
 本项目基于 [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) 开源。
